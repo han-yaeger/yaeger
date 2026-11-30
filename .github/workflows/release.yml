@@ -16,6 +16,9 @@ on:
       - '2024-2025'
       - '2025-2026-*'
       - '2025-2026'
+      - '2026.2027'
+      - '2026.2027-*'
+      - '2026.2027.*'
 
 jobs:
   publish:
@@ -28,7 +31,7 @@ jobs:
         with:
           distribution: 'zulu'
           java-version: 21
-          server-id: ossrh
+          server-id: central
           server-username: MAVEN_CENTRAL_USERNAME
           server-password: MAVEN_CENTRAL_PASSWORD
 
@@ -44,20 +47,8 @@ jobs:
         with:
           gpg_private_key: ${{ secrets.OSSRH_GPG_SECRET_KEY }}
 
-      - name: Build Project for release
-        run: xvfb-run mvn package -P release -Dgpg.passphrase=${{ secrets.OSSRH_GPG_SECRET_KEY_PASSWORD }}
-
-      - name: Set up Apache Maven Central
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'zulu'
-          java-version: 21
-          server-id: ossrh
-          server-username: MAVEN_CENTRAL_USERNAME
-          server-password: MAVEN_CENTRAL_PASSWORD
-
       - name: Deploy to the Maven Central Repository
-        run: mvn deploy -P release -DskipTests -Dgpg.passphrase=${{ secrets.OSSRH_GPG_SECRET_KEY_PASSWORD }} -Dgpg.executable=gpg
+        run: mvn deploy -P release -Dgpg.passphrase=${{ secrets.OSSRH_GPG_SECRET_KEY_PASSWORD }} -Dgpg.executable=gpg
         env:
           MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
