@@ -15,6 +15,7 @@ module hanyaeger {
     requires javafx.media;
 
     requires com.google.guice;
+    requires com.google.common;
 
     exports com.github.hanyaeger.api;
     exports com.github.hanyaeger.api.scenes;

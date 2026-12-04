@@ -110,5 +110,70 @@ class ImageRepositoryTest {
         assertSame(firstImage, secondImage);
         assertEquals(1, imageRepository.size());
     }
-}
 
+    @Test
+    void scaledImagesWithDifferentFractionalDimensionsAreCachedSeparately() {
+        // Arrange
+        var firstImage = mock(Image.class);
+        var secondImage = mock(Image.class);
+        when(imageFactory.create(anyString(), anyDouble(), anyDouble(), anyBoolean()))
+                .thenReturn(firstImage, secondImage);
+
+        // Act
+        var image1 = imageRepository.get("waterworld/images/bubble.png", 20.1, 20, true);
+        var image2 = imageRepository.get("waterworld/images/bubble.png", 20.9, 20, true);
+
+        // Assert
+        assertNotSame(image1, image2);
+        assertEquals(2, imageRepository.size());
+    }
+
+    @Test
+    void scaledImagesWithDifferentPreserveRatioSettingsAreCachedSeparately() {
+        // Arrange
+        var firstImage = mock(Image.class);
+        var secondImage = mock(Image.class);
+        when(imageFactory.create(anyString(), anyDouble(), anyDouble(), anyBoolean()))
+                .thenReturn(firstImage, secondImage);
+
+        // Act
+        var image1 = imageRepository.get("waterworld/images/bubble.png", 20, 20, true);
+        var image2 = imageRepository.get("waterworld/images/bubble.png", 20, 20, false);
+
+        // Assert
+        assertNotSame(image1, image2);
+        assertEquals(2, imageRepository.size());
+    }
+
+    @Test
+    void originalAndScaledImagesAreCachedSeparately() {
+        // Arrange
+        var originalImage = mock(Image.class);
+        var scaledImage = mock(Image.class);
+        when(imageFactory.create(anyString())).thenReturn(originalImage);
+        when(imageFactory.create(anyString(), anyDouble(), anyDouble(), anyBoolean())).thenReturn(scaledImage);
+
+        // Act
+        var image1 = imageRepository.get("waterworld/images/bubble.png");
+        var image2 = imageRepository.get("waterworld/images/bubble.png", 20, 20, true);
+
+        // Assert
+        assertNotSame(image1, image2);
+        assertEquals(2, imageRepository.size());
+    }
+
+    @Test
+    void equalResourceStringsShareAnOriginalImageCacheEntry() {
+        // Arrange
+        var image = mock(Image.class);
+        when(imageFactory.create(anyString())).thenReturn(image);
+
+        // Act
+        var image1 = imageRepository.get(new String("waterworld/images/bubble.png"));
+        var image2 = imageRepository.get(new String("waterworld/images/bubble.png"));
+
+        // Assert
+        assertSame(image1, image2);
+        verify(imageFactory, times(1)).create(anyString());
+    }
+}
