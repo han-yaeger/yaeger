@@ -5,6 +5,8 @@ import javafx.geometry.Point2D;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,7 +35,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void newInstanceHasNoMotion() {
+    void newInstanceHasNoMotionTest() {
         // Arrange
 
         // Act
@@ -45,7 +47,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void speedWithNoAngleDefaultsToDirectionOfZero() {
+    void speedWithNoAngleDefaultsToDirectionOfZeroTest() {
         // Arrange
         sut.setMotion(1, Direction.DOWN.getValue());
         sut.multiplySpeed(SPEED_MULTIPLICATION_FRACTION);
@@ -59,7 +61,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void setFrictionConstantStoresFriction() {
+    void setFrictionConstantStoresFrictionTest() {
         // Arrange
 
         // Act
@@ -70,7 +72,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void setGravityConstantStoresGravity() {
+    void setGravityConstantStoresGravityTest() {
         // Arrange
 
         // Act
@@ -81,7 +83,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void setGravitationalDirectionStoresDirection() {
+    void setGravitationalDirectionStoresDirectionTest() {
         // Arrange
 
         // Act
@@ -92,7 +94,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void isMotionImmutable() {
+    void isMotionImmutableTest() {
         // Arrange
 
         // Act
@@ -103,7 +105,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void multiplySpeedOfOneKeepsMotionFromConstructor() {
+    void multiplySpeedOfOneKeepsMotionFromConstructorTest() {
         // Arrange
         sut.setMotion(1, Direction.DOWN.getValue());
 
@@ -116,7 +118,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void multiplySpeedOfMinusOneInvertsMotionFromConstructor() {
+    void multiplySpeedOfMinusOneInvertsMotionFromConstructorTest() {
         // Arrange
         sut.setMotion(1, Direction.DOWN.getValue());
 
@@ -129,7 +131,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void multiplySpeedMultipliesSpeed() {
+    void multiplySpeedMultipliesSpeedTest() {
         // Arrange
         sut.setMotion(0.5, Direction.DOWN.getValue());
 
@@ -142,7 +144,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void setSpeedToOneSetsSpeedToOne() {
+    void setSpeedToOneSetsSpeedToOneTest() {
         // Arrange
         sut.setMotion(1, Direction.DOWN.getValue());
 
@@ -155,7 +157,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void changeDirection180WhenRightChangesToLeft() {
+    void changeDirection180WhenRightChangesToLeftTest() {
         // Arrange
         sut.setMotion(1, Direction.RIGHT.getValue());
 
@@ -168,7 +170,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void changeDirection180WhenLeftChangesToRight() {
+    void changeDirection180WhenLeftChangesToRightTest() {
         // Arrange
         sut.setMotion(1, Direction.LEFT.getValue());
 
@@ -181,7 +183,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void alterSpeedIncrementsSpeed() {
+    void alterSpeedIncrementsSpeedTest() {
         // Arrange
         sut.setMotion(1, Direction.UP.getValue());
         var increment = 0.1d;
@@ -194,7 +196,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void alterSpeedWithNegativeValueDecrementsSpeed() {
+    void alterSpeedWithNegativeValueDecrementsSpeedTest() {
         // Arrange
         sut.setMotion(1, Direction.UP.getValue());
         var increment = -0.1d;
@@ -207,20 +209,20 @@ class MotionApplierTest {
     }
 
     @Test
-    void getSpeedReturnsCorrectValue() {
+    void getSpeedReturnsCorrectValueTest() {
         // Arrange
-        var SPEED = 3.7;
-        sut.setMotion(SPEED, Direction.UP.getValue());
+        var expected = 3.7;
+        sut.setMotion(expected, Direction.UP.getValue());
 
         // Act
         var speed = sut.getSpeed();
 
         // Assert
-        assertEquals(SPEED, speed, DELTA);
+        assertEquals(expected, speed, DELTA);
     }
 
     @Test
-    void setDirectionRIGHTForSpeedOneCreatesRightVector() {
+    void setDirectionRIGHTForSpeedOneCreatesRightVectorTest() {
         // Arrange
         sut.setSpeed(1);
 
@@ -233,20 +235,20 @@ class MotionApplierTest {
     }
 
     @Test
-    void setDirectionToUPForSpeedOneCreatesUpVector() {
+    void setDirectionToUPForSpeedOneCreatesUpVectorTest() {
         // Arrange
-        sut.setSpeed(1);
+        sut.setSpeed(2);
 
         // Act
         sut.setDirection(Direction.UP);
 
         // Assert
         assertEquals(0, sut.get().getX(), DELTA);
-        assertEquals(-1, sut.get().getY(), DELTA);
+        assertEquals(-2, sut.get().getY(), DELTA);
     }
 
     @Test
-    void setDirectionToLEFTForSpeedOneCreatesLEFTVector() {
+    void setDirectionToLEFTForSpeedOneCreatesLEFTVectorTest() {
         // Arrange
         sut.setSpeed(1);
 
@@ -259,7 +261,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void setDirectionDOWNForSpeedOneCreatesDownVector() {
+    void setDirectionDOWNForSpeedOneCreatesDownVectorTest() {
         // Arrange
         sut.setSpeed(1);
 
@@ -272,7 +274,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void setDirectionWithZeroSpeedCreatesZeroVector() {
+    void setDirectionWithZeroSpeedCreatesZeroVectorTest() {
         // Arrange
 
         // Act
@@ -284,7 +286,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void setSpeedAfterDirectionCreatesCorrectVector() {
+    void setSpeedAfterDirectionCreatesCorrectVectorTest() {
         // Arrange
         sut.setDirection(Direction.UP);
 
@@ -297,7 +299,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void setSpeedBeforeDirectionCreatesCorrectVector() {
+    void setSpeedBeforeDirectionCreatesCorrectVectorTest() {
         // Arrange
         sut.setSpeed(1);
 
@@ -310,7 +312,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void resetSpeedAfterSpeedHasBeenSetToZeroCreatesCorrectVector() {
+    void resetSpeedAfterSpeedHasBeenSetToZeroCreatesCorrectVectorTest() {
         // Arrange
         sut.setSpeed(1);
         sut.setDirection(Direction.UP);
@@ -325,20 +327,20 @@ class MotionApplierTest {
     }
 
     @Test
-    void getDirectionForDirectionBelow180() {
+    void getDirectionForDirectionBelow180TestReturnsCorrectValue() {
         // Arrange
-        final double DIRECTION = 42;
-        sut.setMotion(1, DIRECTION);
+        final double expected = 42;
+        sut.setMotion(1, expected);
 
         // Act
-        var direction = sut.getDirection();
+        var actual = sut.getDirection();
 
         // Assert
-        assertEquals(DIRECTION, direction, DELTA);
+        assertEquals(expected, actual, DELTA);
     }
 
     @Test
-    void getDirectionsReturnsNumericValueWhenEnumIsForDirectionWasUsed() {
+    void getDirectionsReturnsNumericValueWhenEnumIsForDirectionWasUsedTest() {
         // Arrange
         sut.setDirection(DIRECTION_ENUM);
 
@@ -350,7 +352,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void getDirectionsReturnsNumericValueWhenEnumIsForDirectionWasUsedInMotion() {
+    void getDirectionsReturnsNumericValueWhenEnumIsForDirectionWasUsedInMotionTest() {
         // Arrange
         sut.setMotion(1, DIRECTION_ENUM);
 
@@ -362,22 +364,35 @@ class MotionApplierTest {
     }
 
     @Test
-    void getDirectionForDirectionAbove180() {
+    void getDirectionForDirectionAbove180ReturnsCorrectValueTest() {
         // Arrange
-        final double DIRECTION = 189;
-        sut.setMotion(1, DIRECTION);
+        final double expected = 189;
+        sut.setMotion(1, expected);
 
         // Act
-        var direction = sut.getDirection();
+        var actual = sut.getDirection();
 
         // Assert
-        assertEquals(DIRECTION, direction, DELTA);
+        assertEquals(expected, actual, DELTA);
     }
 
     @Test
-    void changeDirectionWithZeroDoesNotChangeAngle() {
+    void getDirectionAfterSpeedSetTo0ReturnsCorrectDirection(){
         // Arrange
-        sut.setMotion(1, Direction.DOWN.getValue());
+        final double EXPECTED = 189;
+        sut.setMotion(1, EXPECTED);
+
+        // Act
+        sut.setSpeed(0);
+
+        // Assert
+        assertEquals(EXPECTED, sut.getDirection(), DELTA);
+    }
+
+    @Test
+    void changeDirectionWithZeroDoesNotChangeAngleTest() {
+        // Arrange
+        sut.setMotion(2, Direction.DOWN.getValue());
 
         // Act
         sut.changeDirection(0);
@@ -387,7 +402,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void changeDirectionWithZeroDoesNotChangeSpeed() {
+    void changeDirectionWithZeroDoesNotChangeSpeedTest() {
         // Arrange
         sut.setMotion(1, Direction.DOWN.getValue());
 
@@ -400,7 +415,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void changeDirectionChangesTheAngle() {
+    void changeDirectionChangesTheAngleTest() {
         // Arrange
         sut.setMotion(1, Direction.DOWN.getValue());
 
@@ -412,7 +427,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void changeDirectionWithNegativeChangesTheAngle() {
+    void changeDirectionWithNegativeChangesTheAngleTest() {
         // Arrange
         sut.setMotion(1, Direction.DOWN.getValue());
 
@@ -424,7 +439,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void changeDirectionWithClockwiseEqualsCounterClockwise() {
+    void changeDirectionWithClockwiseEqualsCounterClockwiseTest() {
         // Arrange
         sut.setMotion(1, Direction.DOWN.getValue());
 
@@ -436,7 +451,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void changeDirectionZeroDoesNotChangeAngle() {
+    void changeDirectionZeroDoesNotChangeAngleTest() {
         // Arrange
         sut.setMotion(1, Direction.DOWN.getValue());
 
@@ -448,7 +463,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void addToMotionOfOppositeVectorsResultInZeroVector() {
+    void addToMotionOfOppositeVectorsResultInZeroVectorTest() {
         // Arrange
         sut.setMotion(1, Direction.DOWN);
 
@@ -460,7 +475,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void addToMotionWithEnumOfOppositeVectorsResultInZeroVector() {
+    void addToMotionWithEnumOfOppositeVectorsResultInZeroVectorTest() {
         // Arrange
         sut.setMotion(1, Direction.DOWN);
 
@@ -472,7 +487,7 @@ class MotionApplierTest {
     }
 
     @Test
-    void addToMotionWithSameVectorsResultsInDoubleSpeed() {
+    void addToMotionWithSameVectorsResultsInDoubleSpeedTest() {
         // Arrange
         sut.setMotion(1, Direction.UP);
 
@@ -487,7 +502,7 @@ class MotionApplierTest {
     class MaximizeMotionInDirectionTests {
 
         @Test
-        void motionIsSetToMaximizedValueIfCurrentMotionIsZero() {
+        void motionIsSetToMaximizedValueIfCurrentMotionIsZeroTest() {
             // Arrange
             var expectedSpeed = 3.7D;
             var expectedDirection = Direction.RIGHT;
@@ -503,7 +518,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void motionIsSetToMaximizedValueIfDirectionIsSame() {
+        void motionIsSetToMaximizedValueIfDirectionIsSameTest() {
             // Arrange
             var expectedSpeed = 3.7D;
             var expectedDirection = Direction.RIGHT;
@@ -519,7 +534,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void motionIsSetToMaximizedValueIfDirectionIsInverse() {
+        void motionIsSetToMaximizedValueIfDirectionIsInverseTest() {
             // Arrange
             var expectedSpeed = 3.7D;
             var expectedDirection = Direction.RIGHT;
@@ -535,7 +550,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void maximizedMotionOnPythagorianDiagonalDownRight() {
+        void maximizedMotionOnPythagorianDiagonalDownRightTest() {
             // Arrange
             var currentSpeed = 3;
             var maximizedSpeed = 4;
@@ -554,7 +569,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void maximizedMotionOnPythagorianDiagonalLeftUp() {
+        void maximizedMotionOnPythagorianDiagonalLeftUpTest() {
             // Arrange
             var currentSpeed = 3;
             var maximizedSpeed = 4;
@@ -574,7 +589,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void maximizedMotionFromOppositeDiagonal() {
+        void maximizedMotionFromOppositeDiagonalTest() {
             // Arrange
             var currentDirection = 225D;
             var currentSpeed = Math.sqrt(2);
@@ -598,7 +613,7 @@ class MotionApplierTest {
     class NullifySpeedInDirectionTests {
 
         @Test
-        void nullifySpeedInDirectionWhenSpeedIsAlreadyZero() {
+        void nullifySpeedInDirectionWhenSpeedIsAlreadyZeroTest() {
             // Arrange
             var currentSpeed = 0D;
             var currentDirection = 0D;
@@ -613,7 +628,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void nullifySpeedInOppositeDirectionDoesNothing() {
+        void nullifySpeedInOppositeDirectionDoesNothingTest() {
             // Arrange
             var currentSpeed = 3.7;
             var currentDirection = 37;
@@ -628,7 +643,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void nullifySpeedInDirectionWithAngleGreaterThat90DoesNothing() {
+        void nullifySpeedInDirectionWithAngleGreaterThat90DoesNothingTest() {
             // Arrange
             var currentSpeed = 3.7;
             var currentDirection = 37;
@@ -644,7 +659,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void nullifySpeedInDirectionWithAngle45() {
+        void nullifySpeedInDirectionWithAngle45Test() {
             // Arrange
             var currentSpeed = Math.sqrt(2);
             var currentDirection = 45;
@@ -660,7 +675,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void nullifySpeedInDirectionWithAngleMinus45() {
+        void nullifySpeedInDirectionWithAngleMinus45Test() {
             // Arrange
             var currentSpeed = Math.sqrt(2);
             var currentDirection = 315;
@@ -676,7 +691,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void nullifySpeedInSameDirectionSetsSpeedTo0() {
+        void nullifySpeedInSameDirectionSetsSpeedTo0Test() {
             // Arrange
             var currentSpeed = 3.7D;
             var currentDirection = 37;
@@ -690,7 +705,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void nullifyMotionInExactSameDirectionSetsSpeedToZero() {
+        void nullifyMotionInExactSameDirectionSetsSpeedToZeroTest() {
             // Arrange
             var currentSpeed = 3.7;
             var currentDirection = 37;
@@ -704,7 +719,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void nullifySpeedInZeroDirectionKeepsZeroDirection() {
+        void nullifySpeedInZeroDirectionKeepsZeroDirectionTest() {
             // Arrange
             var updatedDirection = 0.0;
 
@@ -716,7 +731,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void nullifySpeedInZeroDirectionDoesNotResultInNaN() {
+        void nullifySpeedInZeroDirectionDoesNotResultInNaNTest() {
             // Arrange
             var updatedDirection = 0D;
 
@@ -730,8 +745,22 @@ class MotionApplierTest {
 
     @Nested
     class GetSpeedInDirectionTests {
+        @ParameterizedTest
+        @EnumSource(Direction.class)
+        void getSpeedInExactDirectionGivesSpeedTest(Direction direction){
+            // Arrange
+            var speed = 3.7;
+
+            // Act
+            sut.setMotion(speed, direction);
+            var speedInDirection = sut.getSpeedInDirection(direction);
+
+            // Assert
+            assertEquals(3.7, speedInDirection, DELTA);
+        }
+
         @Test
-        void getSpeedInOppositeDirectionGives0() {
+        void getSpeedInOppositeDirectionGives0Test() {
             // Arrange
             var currentSpeed = 3.7;
             var currentDirection = 37;
@@ -745,7 +774,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void getSpeedInDirectionWithAngleGreaterThat90Gives0() {
+        void getSpeedInDirectionWithAngleGreaterThat90Gives0Test() {
             // Arrange
             var currentSpeed = 3.7;
             var currentDirection = 37;
@@ -760,7 +789,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void getSpeedInRightwardDirectionFor45DegreesGives1() {
+        void getSpeedInRightwardDirectionFor45DegreesGives1Test() {
             // Arrange
             var currentSpeed = Math.sqrt(2);
             var currentDirection = 45D;
@@ -774,7 +803,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void getSpeedInDownwardDirectionFor45DegreesGives1() {
+        void getSpeedInDownwardDirectionFor45DegreesGives1Test() {
             // Arrange
             var currentSpeed = Math.sqrt(2);
             var currentDirection = 45D;
@@ -792,7 +821,7 @@ class MotionApplierTest {
     class InvertSpeedInDirectionTests {
 
         @Test
-        void invertingSpeedInOppositeDirectionDoesNothing() {
+        void invertingSpeedInOppositeDirectionDoesNothingTest() {
             // Arrange
             var currentSpeed = 3.7;
             var currentDirection = 37;
@@ -807,7 +836,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void invertSpeedInDirectionWithAngleGreaterThat90DoesNothing() {
+        void invertSpeedInDirectionWithAngleGreaterThat90DoesNothingTest() {
             // Arrange
             var currentSpeed = 3.7;
             var currentDirection = 37;
@@ -822,7 +851,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void invertSpeedInSameDirectionKeepsSameSpeedButInvertsDirection() {
+        void invertSpeedInSameDirectionKeepsSameSpeedButInvertsDirectionTest() {
             // Arrange
             var currentSpeed = 3.7D;
             var currentDirection = 37;
@@ -837,7 +866,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void invertSpeedDirectionRightOn45DegreesGives315Degrees() {
+        void invertSpeedDirectionRightOn45DegreesGives315DegreesTest() {
             // Arrange
             var currentSpeed = 2;
             var currentDirection = 45;
@@ -852,7 +881,7 @@ class MotionApplierTest {
         }
 
         @Test
-        void invertSpeedDirectionDownOn45DegreesGives135Degrees() {
+        void invertSpeedDirectionDownOn45DegreesGives135DegreesTest() {
             // Arrange
             var currentSpeed = 2;
             var currentDirection = 45;

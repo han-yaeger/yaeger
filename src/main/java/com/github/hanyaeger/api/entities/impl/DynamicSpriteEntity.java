@@ -1,5 +1,7 @@
 package com.github.hanyaeger.api.entities.impl;
 
+import com.github.hanyaeger.api.entities.Animation;
+import com.github.hanyaeger.api.entities.LinkedAnimation;
 import com.github.hanyaeger.core.entities.EntityCollection;
 import com.github.hanyaeger.core.entities.SpriteAnimationDelegate;
 import com.github.hanyaeger.core.entities.motion.*;
@@ -26,6 +28,7 @@ public abstract class DynamicSpriteEntity extends SpriteEntity implements Update
     private Updater updater;
     private Optional<EntityMotionInitBuffer> buffer;
     private double rotationAngle;
+    private Animation initialAnimation;
 
     /**
      * Create a new {@link DynamicSpriteEntity} for the given image resource on the given {@code initialLocation}.
@@ -125,6 +128,53 @@ public abstract class DynamicSpriteEntity extends SpriteEntity implements Update
         return spriteAnimationDelegate.map(SpriteAnimationDelegate::getCyclingRow).orElse(0);
     }
 
+    /**
+     * Play the given {@link Animation}. The actual settings of the {@link Animation} can be set through the
+     * constructor of specific implementation of {@link Animation}. These implementations are
+     * <ul>
+     *     <li>{@link com.github.hanyaeger.api.entities.FiniteAnimation}</li>
+     *     <li>{@link com.github.hanyaeger.api.entities.LoopingAnimation}</li>
+     *     <li>{@link LinkedAnimation}</li>
+     * </ul>
+     * <p>
+     * If the {@link Animation} that is being played is the same as the one passed through this method, it
+     * will continue from the current frame. If the {@link Animation} should restart, use the method
+     * {@link #playAnimation(Animation, boolean)}.
+     *
+     * @param animation the {@link Animation} to be played
+     **/
+    protected void playAnimation(final Animation animation) {
+        playAnimation(animation, false);
+    }
+
+    /**
+     * Play the given {@link Animation}. The actual settings of the {@link Animation} can be set through the
+     * constructor of specific implementation of {@link Animation}. These implementations are
+     * <ul>
+     *     <li>{@link com.github.hanyaeger.api.entities.FiniteAnimation}</li>
+     *     <li>{@link com.github.hanyaeger.api.entities.LoopingAnimation}</li>
+     *     <li>{@link LinkedAnimation}</li>
+     * </ul>
+     *
+     * @param animation     the {@link Animation} to be played
+     * @param restartIfSame if the same {@link Animation} is currently being played, this {@code boolean}
+     *                      states if the {@link Animation} should be restarted or should continue with the
+     *                      current frame.
+     */
+    protected void playAnimation(final Animation animation, final boolean restartIfSame) {
+        spriteAnimationDelegate.ifPresentOrElse(delegate -> delegate.playAnimation(animation, restartIfSame), () -> this.initialAnimation = animation);
+    }
+
+    /**
+     * Return the {@link Animation} that is currently being played. If no {@link Animation} is being played, this
+     * method returns {@code null}.
+     *
+     * @return the {@link Animation} that is currently being played, or {@code null}
+     */
+    public Animation getCurrentAnimation() {
+        return spriteAnimationDelegate.map(SpriteAnimationDelegate::getCurrentAnimation).orElse(null);
+    }
+
     @Override
     public MotionApplier getMotionApplier() {
         return motionApplier;
@@ -143,6 +193,9 @@ public abstract class DynamicSpriteEntity extends SpriteEntity implements Update
             updater.addUpdatable(delegate);
             if (getFrames() > 1) {
                 delegate.setAutoCycle(autoCycleInterval, cyclingRow);
+            }
+            if (initialAnimation != null) {
+                delegate.playAnimation(initialAnimation, true);
             }
         });
 
@@ -180,6 +233,8 @@ public abstract class DynamicSpriteEntity extends SpriteEntity implements Update
 
     /**
      * Set the {@link Updater} to be used.
+     * <p>
+     * Note: This method is part of the internal API, and should not be used when implementing a Yaeger game.
      *
      * @param updater an instance of {@link Updater}
      */

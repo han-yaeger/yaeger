@@ -1,13 +1,13 @@
 package com.github.hanyaeger.core.factories;
 
 import com.google.inject.Singleton;
-import javafx.scene.image.Image;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaView;
 
 /**
- * An {@code MediaFactory} should be used for creating instance of {@link javafx.scene.media.Media}
- * and {@link javafx.scene.media.MediaPlayer}.
+ * A {@code MediaFactory} should be used for creating instances of {@link Media},
+ * {@link MediaPlayer}, and {@link MediaView}.
  */
 @Singleton
 public class MediaFactory {
@@ -26,14 +26,26 @@ public class MediaFactory {
     }
 
     /**
-     * Construct a new {@link Image} with the specified parameters.
+     * Construct a new {@link MediaPlayer} for the specified media.
      *
      * @param media the {@link Media} for which a {@link MediaPlayer} should be created
      * @return The requested {@link MediaPlayer}.
-     * @throws NullPointerException     if URL is null
-     * @throws IllegalArgumentException if URL is invalid or unsupported
+     * @throws NullPointerException if media is null
      */
     public static MediaPlayer createMediaPlayer(final Media media) {
         return new MediaPlayer(media);
+    }
+
+    /**
+     * Construct a new {@link MediaView} for the specified {@link MediaPlayer}.
+     *
+     * @param mediaPlayer the {@link MediaPlayer} to display
+     * @return the requested {@link MediaView}
+     */
+    public static MediaView createMediaView(final MediaPlayer mediaPlayer) {
+        var mediaView = new MediaView(mediaPlayer);
+        mediaView.setManaged(false);
+        mediaView.setFocusTraversable(false);
+        return mediaView;
     }
 }

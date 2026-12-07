@@ -2,7 +2,6 @@ package com.github.hanyaeger.api.entities;
 
 import com.github.hanyaeger.api.Coordinate2D;
 import javafx.geometry.Point2D;
-import org.checkerframework.checker.units.qual.C;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
@@ -88,7 +87,7 @@ class Coordinate2DTest {
     }
 
     @Test
-    void multiplicationWithNullLeadsToNullpointer() {
+    void multiplicationWithNullLeadsToNullPointer() {
         // Arrange
         var position = new Coordinate2D(1D, 1D);
 

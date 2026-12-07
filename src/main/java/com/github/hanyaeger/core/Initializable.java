@@ -5,12 +5,14 @@ import com.github.hanyaeger.api.scenes.YaegerScene;
 import com.google.inject.Injector;
 
 /**
- * Stating an {@code Object} is {@link Initializable} exposes the {@code init} lifecycle hook.
+ * Stating an {@code Object} is {@code Initializable} exposes the {@link Initializable#init(Injector)} lifecycle hook.
  */
 public interface Initializable {
 
     /**
      * @param injector the {@link Injector} used for Dependency Injection
+     * <p>
+     * Note: This method is part of the internal API, and should not be used when implementing a Yaeger game.
      */
     void init(final Injector injector);
 

@@ -15,6 +15,7 @@ module hanyaeger {
     requires javafx.media;
 
     requires com.google.guice;
+    requires com.google.common;
 
     exports com.github.hanyaeger.api;
     exports com.github.hanyaeger.api.scenes;
@@ -37,4 +38,5 @@ module hanyaeger {
     exports com.github.hanyaeger.core.media to com.google.guice;
 
     opens yaegerimages;
+    opens yaegersounds;
 }

@@ -224,8 +224,8 @@ public abstract class YaegerEntity extends YaegerGameObject implements Initializ
      * part of the {@link YaegerGame}. Since an {@link EntityCollection}
      * contains different lists of Entities, a {@link YaegerEntity} itself is responsible for
      * knowing to which list it should be added.
-     *
-     * <b>Note that this method is for internal use only and should not be used when creating a {@link YaegerGame}</b>
+     * <p>
+     * Note: This method is part of the internal API, and should not be used when implementing a Yaeger game.
      *
      * @param collection the {@link EntityCollection} to which this {@link YaegerEntity} should add itself
      */
@@ -238,45 +238,37 @@ public abstract class YaegerEntity extends YaegerGameObject implements Initializ
      * For most implementation of {@link YaegerEntity}, the default {@code anchorPoint} is {@code TOP_LEFT}.
      * Using a different {@code anchorpoint} will mean a translation will be applied. Its {@code anchorLocation}
      * will remain te same.
+     * <p>
+     * Note: This method is part of the internal API, and should not be used when implementing a Yaeger game.
      */
     public void applyTranslationsForAnchorPoint() {
         getNode().ifPresent(node -> {
             var localBounds = getNode().get().getBoundsInLocal();
             switch (anchorPoint) {
-                case TOP_LEFT:
+                case TOP_LEFT -> {
                     node.setTranslateX(0);
                     node.setTranslateY(0);
-                    break;
-                case TOP_CENTER:
-                    node.setTranslateX(-localBounds.getWidth() / 2);
-                    break;
-                case TOP_RIGHT:
-                    node.setTranslateX(-localBounds.getWidth());
-                    break;
-                case CENTER_LEFT:
-                    node.setTranslateY(-localBounds.getHeight() / 2);
-                    break;
-                case CENTER_CENTER:
+                }
+                case TOP_CENTER -> node.setTranslateX(-localBounds.getWidth() / 2);
+                case TOP_RIGHT -> node.setTranslateX(-localBounds.getWidth());
+                case CENTER_LEFT -> node.setTranslateY(-localBounds.getHeight() / 2);
+                case CENTER_CENTER -> {
                     node.setTranslateX(-localBounds.getWidth() / 2);
                     node.setTranslateY(-localBounds.getHeight() / 2);
-                    break;
-                case CENTER_RIGHT:
+                }
+                case CENTER_RIGHT -> {
                     node.setTranslateX(-localBounds.getWidth());
                     node.setTranslateY(-localBounds.getHeight() / 2);
-                    break;
-                case BOTTOM_LEFT:
-                    node.setTranslateY(-localBounds.getHeight());
-                    break;
-                case BOTTOM_CENTER:
+                }
+                case BOTTOM_LEFT -> node.setTranslateY(-localBounds.getHeight());
+                case BOTTOM_CENTER -> {
                     node.setTranslateX(-localBounds.getWidth() / 2);
                     node.setTranslateY(-localBounds.getHeight());
-                    break;
-                case BOTTOM_RIGHT:
+                }
+                case BOTTOM_RIGHT -> {
                     node.setTranslateX(-localBounds.getWidth());
                     node.setTranslateY(-localBounds.getHeight());
-                    break;
-                default:
-                    break;
+                }
             }
         });
     }
@@ -353,6 +345,8 @@ public abstract class YaegerEntity extends YaegerGameObject implements Initializ
     /**
      * Apply an {@link EntityProcessor} to this {@link YaegerEntity}. An {@link EntityProcessor} is most
      * likely a lambda expression passed by a parent object.
+     * <p>
+     * Note: This method is part of the internal API, and should not be used when implementing a Yaeger game.
      *
      * @param processor an instance of {@link EntityProcessor}, most likely a lambda expression that should
      *                  be called for processing this {@link YaegerEntity}
@@ -364,6 +358,8 @@ public abstract class YaegerEntity extends YaegerGameObject implements Initializ
     /**
      * The {@link Node} encapsulated by this {@link YaegerEntity} should be added to a parent {@link Node} to
      * be displayed on the screen and become part of the {@link YaegerScene}.
+     * <p>
+     * Note: This method is part of the internal API, and should not be used when implementing a Yaeger game.
      *
      * @param processor an instance of {@link EntityProcessor}, most likely a lambda expression that can be
      *                  used for adding this node as a child to a parent node
@@ -442,6 +438,8 @@ public abstract class YaegerEntity extends YaegerGameObject implements Initializ
 
     /**
      * Return the root pane to which this {@link YaegerEntity} is added.
+     * <p>
+     * Note: This method is part of the internal API, and should not be used when implementing a Yaeger game.
      *
      * @return the root pane, which is an instance of {@link Pane}
      */
@@ -451,6 +449,8 @@ public abstract class YaegerEntity extends YaegerGameObject implements Initializ
 
     /**
      * Set the root pane to which this {@link YaegerEntity} is added.
+     * <p>
+     * Note: This method is part of the internal API, and should not be used when implementing a Yaeger game.
      *
      * @param rootPane the root pane, which is an instance of {@link Pane}
      */
